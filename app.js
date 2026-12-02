@@ -73,6 +73,12 @@ function nomeLingua(codice) {
   return (T().lingue && T().lingue[codice]) || LINGUE.find((l) => l.codice === codice).nome;
 }
 
+/* Velisario: lingue in ordine alfabetico del nome nella lingua dell'interfaccia,
+   come nel sottotitolo (in spagnolo catalán, español, francés…; in italiano catalano, francese…). */
+function lingueOrdinate() {
+  return [...LINGUE].sort((a, b) => nomeLingua(a.codice).localeCompare(nomeLingua(b.codice), ui));
+}
+
 function nomeCategoria(k) {
   return (T().categorie && T().categorie[k]) || CATEGORIE[k] || k;
 }
@@ -225,7 +231,7 @@ function scheda(voce, q) {
 
   const griglia = nodo("div", "lingue");
   const lv = livelli(voce);
-  for (const l of LINGUE) {
+  for (const l of lingueOrdinate()) {
     const blocco = nodo("div", "lingua");
     const etichetta = nodo("span", "lingua-etichetta", l.codice.toUpperCase());
     etichetta.title = nomeLingua(l.codice);
@@ -524,6 +530,8 @@ function applicaTesti() {
     b.textContent = c === "tutte" ? t.tutte : c.toUpperCase();
     b.title = c === "tutte" ? t.tutte : nomeLingua(c);
   }
+  const chip = new Map([...el.filtroLingua.children].map((b) => [b.dataset.lingua, b]));
+  el.filtroLingua.append(chip.get("tutte"), ...lingueOrdinate().map((l) => chip.get(l.codice)));
   for (const b of el.interfaccia.children) {
     b.setAttribute("aria-pressed", String(b.dataset.ui === ui));
   }

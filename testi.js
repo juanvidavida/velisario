@@ -14,8 +14,8 @@ const TESTI = {
   es: {
     nome: "Español",
     titoloPagina: "Velisario, diccionario náutico de vela",
-    descrizione: "Diccionario de términos de vela en catalán, inglés, español, francés e italiano, con búsqueda y uso sin conexión.",
-    sottotitolo: "Diccionario de vela en catalán, inglés, español, francés e italiano",
+    descrizione: "Diccionario de términos de vela en catalán, español, francés, inglés e italiano, con búsqueda y uso sin conexión.",
+    sottotitolo: "Diccionario de vela en catalán, español, francés, inglés e italiano",
     linguaInterfaccia: "Idioma de la interfaz",
     installa: "Instalar app",
     istruzioniIos:
@@ -71,8 +71,8 @@ const TESTI = {
   it: {
     nome: "Italiano",
     titoloPagina: "Velisario, dizionario velico multilingue",
-    descrizione: "Dizionario di termini velici in catalano, inglese, spagnolo, francese e italiano, con ricerca e uso offline.",
-    sottotitolo: "Dizionario velico in catalano, inglese, spagnolo, francese e italiano",
+    descrizione: "Dizionario di termini velici in catalano, francese, inglese, italiano e spagnolo, con ricerca e uso offline.",
+    sottotitolo: "Dizionario velico in catalano, francese, inglese, italiano e spagnolo",
     linguaInterfaccia: "Lingua dell'interfaccia",
     installa: "Installa app",
     istruzioniIos:
