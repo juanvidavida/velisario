@@ -115,7 +115,7 @@ python3 scripts/prepara.py aggiungi ID              # inserisce la voce in data/
 
 Il sito è pensato per GitHub Pages: Settings, Pages, Source "Deploy from a branch", branch `main`, cartella `/ (root)`. Gli indirizzi sono relativi, quindi funziona anche sotto un sottopercorso come `utente.github.io/veliglotta`.
 
-Il service worker serve ogni risorsa dalla cache e la rinfresca in background. Dopo un aggiornamento dei dati, una modifica appare alla seconda visita. Se si aggiunge o si rimuove un file in `SHELL` dentro `sw.js`, va incrementata la costante `CACHE`.
+In Velisario il service worker chiede ogni risorsa prima alla rete e aggiorna la cache, quindi una modifica appare già alla prima visita; senza rete, o se la rete non risponde entro quattro secondi, usa la copia in cache. Se si aggiunge o si rimuove un file in `SHELL` dentro `sw.js`, va incrementata la costante `CACHE`.
 
 ## Licenze
 
